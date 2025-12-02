@@ -9,6 +9,7 @@ import common
 
 from boy import Boy
 from court import Court
+from ball import Ball
 
 
 def handle_events():
@@ -30,6 +31,12 @@ def init():
     common.boy = Boy()
     game_world.add_object(common.boy, 1)
 
+    # 공 100개를 랜덤한 위치에 생성
+    balls = [Ball(random.randint(50, common.court.w - 50),
+                  random.randint(50, common.court.h - 50)) for _ in range(100)]
+    game_world.add_objects(balls, 2)
+
+
 
 def finish():
     game_world.clear()
@@ -50,4 +57,3 @@ def pause():
 
 def resume():
     pass
-
