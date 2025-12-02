@@ -17,7 +17,7 @@ class Ball:
         # 카메라 좌표계로 변환해서 그리기
         sx = self.x - common.court.window_left
         sy = self.y - common.court.window_bottom
-        self.image.draw(self.sx, self.yy)
+        self.image.draw(sx, sy)
 
 
     def update(self):
