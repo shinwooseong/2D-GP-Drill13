@@ -36,6 +36,10 @@ def init():
                   random.randint(50, common.court.h - 50)) for _ in range(100)]
     game_world.add_objects(balls, 2)
 
+    # boy와 ball 충돌 그룹 추가
+    game_world.add_collision_pair('boy:ball', common.boy, None)
+    for ball in balls:
+        game_world.add_collision_pair('boy:ball', None, ball)
 
 
 def finish():
